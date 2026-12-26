@@ -157,6 +157,35 @@ Write `db.js`, `debounce.js` and the load/save effect without AI. After 20–30 
 - **Live updates:** without HTTP/2, a browser allows only [six SSE connections per domain](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) across all tabs. Pull after every reconnect, since messages sent meanwhile are lost.
 - **Logging out:** clear IndexedDB, but warn first if any note is still `dirty`.
 
+## Commit conventions
+
+Follow [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+type(scope): short description
+```
+
+| Type | When |
+| --- | --- |
+| `feat` | new functionality |
+| `fix` | bug fix |
+| `chore` | setup, config, dependencies |
+| `refactor` | restructuring without behavior change |
+| `test` | adding or fixing tests |
+| `docs` | README, AGENTS.md, comments |
+
+Examples:
+
+```
+chore(client): scaffold vite react-ts project
+feat(editor): add controlled textarea
+feat(db): implement getNote and putNote with IndexedDB
+fix(debounce): prevent new function on every render
+test(debounce): add mock timer tests
+```
+
+Rules: lowercase, no period at the end, one logical change per commit, description under 72 characters. Commit after each ticked step in the milestone checklist.
+
 ## Sources
 
 Package details come from the npm registry on 26 December 2026: React 19.3.1, Vite 8.4.6, marked 18.4.4, DOMPurify 3.5.2, Express 5.3.0 and the MongoDB driver 8.0.0, which needs Node 22.24 or newer. Other facts are linked where they appear.
