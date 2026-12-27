@@ -1,3 +1,5 @@
+import type { Note } from "./types";
+
 export const openDB = ():Promise<IDBDatabase> => {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('notes-app', 1);
@@ -13,7 +15,7 @@ export const openDB = ():Promise<IDBDatabase> => {
   })
 }
 
-export const getNote = (id: string): Promise<object | null> => {
+export const getNote = (id: string): Promise<Note | null> => {
   return new Promise((resolve, reject) => {
     openDB().then((db) => {
       const transaction = db.transaction('notes', 'readonly')
@@ -29,7 +31,7 @@ export const getNote = (id: string): Promise<object | null> => {
   })
 }
 
-export const putNote = (note:object):Promise<void> => {
+export const putNote = (note:Note):Promise<void> => {
   return new Promise((resolve, reject) => {
     openDB().then((db) => {
       const transaction = db.transaction('notes', 'readwrite')

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import Preview from './Preview'
-import { getNote } from './db'
+import { getNote, putNote } from './db'
 
 function App() {
 
@@ -9,16 +9,30 @@ function App() {
 
   useEffect(() => {
     const getNoteDb = async () => {
-     const dbNote =  await getNote('1') as {body: string}
+     const dbNote =  await getNote('1')
       setNote(dbNote==null ? '' : dbNote.body)
     }
     getNoteDb()
-    console.log(note)
   }, [])
+
+  useEffect(() => {
+    if (note === '') return
+    putNote(
+      {
+        id: '1',
+        body: note,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        deletedAt: null,
+        version: 0,
+        dirty: true
+      }
+    )
+  },[note])
 
   return (
     <>
-    <textarea name="main_text" id="main_text" onChange={(e) => {setNote(e.target.value)}} value={note}>
+    <textarea name="main_text" id="main_text" onChange={(e) => { setNote(e.target.value)}} value={note}>
     </textarea>
     <Preview text={note} ></Preview>
     </>
