@@ -189,3 +189,7 @@ Rules: lowercase, no period at the end, one logical change per commit, descripti
 ## Sources
 
 Package details come from the npm registry on 26 December 2026: React 19.3.1, Vite 8.4.6, marked 18.4.4, DOMPurify 3.5.2, Express 5.3.0 and the MongoDB driver 8.0.0, which needs Node 22.24 or newer. Other facts are linked where they appear.
+
+
+## Ideas
+- [_] the app should open the last edited note/page
